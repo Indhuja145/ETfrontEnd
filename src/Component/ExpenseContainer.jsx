@@ -25,14 +25,16 @@ function ExpenseContainer() {
       //   setExpense(expense.filter((item)=>item.id !=id))
       // }
       async function deleteExpense(id) {
-        await fetch(`https://expensetracker-2-svz6.onrender.com/${id}`,{
+        await fetch(`https://expensetracker-2-svz6.onrender.com/delete/${id}`,{
           method:"DELETE"
         })
+        getExpenses();
       }
+
  async function getExpenses(){
   const response = await fetch('https://expensetracker-2-svz6.onrender.com/get')
   const data = await response.json();
-  console.log(data.Expense)
+  console.log(data.Expenses)
   setExpense(data.Expenses)
 }
 
